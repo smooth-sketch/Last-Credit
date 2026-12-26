@@ -1,0 +1,7 @@
+README.md
+FIREBASE.md
+GAME.md
+PLAN-NETPLAY.md
+database.rules.json
+firebase.json
+*.zip
