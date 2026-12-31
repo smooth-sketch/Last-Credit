@@ -1,0 +1,23 @@
+# Render Blueprint — deploy from the repo root.
+# Region Frankfurt keeps latency balanced for players worldwide.
+# Free plan notes: the service sleeps after ~15 min without traffic and
+# wakes on the next connection (the game shows a "waking the server" state).
+services:
+  - type: web
+    name: last-credit-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FIREBASE_DATABASE_URL
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
